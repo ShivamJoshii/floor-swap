@@ -102,16 +102,16 @@ export default function Credits({ ctx }: { ctx: Ctx }) {
             <div className="seg"><button className={interval === "month" ? "on" : ""} onClick={() => setInterval("month")}>Monthly</button><button className={interval === "year" ? "on" : ""} onClick={() => setInterval("year")}>Annual · 2 months free</button></div>
           </div>
           <div className="packs">
-            {plans.map((p, i) => (
-              <div key={p.id} className={"pack" + (i === 1 ? " best" : "")}>
-                {i === 1 && <span className="pill small">Most stores</span>}
+            {plans.map((p) => { const best = p.id === "store"; return (
+              <div key={p.id} className={"pack" + (best ? " best" : "")}>
+                {best && <span className="pill small">Most stores</span>}
                 <strong>{p.name}</strong>
                 <div className="price">{money(perMonth(p))}<span className="small muted" style={{ fontFamily: "var(--font-ui)", fontWeight: 400 }}>/mo</span></div>
                 {interval === "year" && <div className="small muted">{money(p.annual_cents)} billed yearly</div>}
                 <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{(p.features ?? []).map((f) => <li key={f}>{f}</li>)}</ul>
-                <button className={i === 1 ? "primary" : ""} disabled={!isOwner || !!busy} onClick={() => go("billing-checkout", { plan_id: p.id, interval }, p.id)}>{busy === p.id ? <span className="spinner" /> : `Start ${p.name}`}</button>
+                <button className={best ? "primary" : ""} disabled={!isOwner || !!busy} onClick={() => go("billing-checkout", { plan_id: p.id, interval }, p.id)}>{busy === p.id ? <span className="spinner" /> : `Start ${p.name}`}</button>
               </div>
-            ))}
+            ); })}
           </div>
           <p className="small muted">All plans: proposal PDFs, supplier catalog, colour & room tags, unlimited products. 30-day money-back on your first month. Cancel any time.</p>
         </div>
